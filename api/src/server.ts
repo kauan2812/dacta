@@ -4,6 +4,7 @@ import {
   serializerCompiler,
   validatorCompiler,
 } from 'fastify-type-provider-zod'
+import { errorHandler } from './http/error-handler'
 import cors from '@fastify/cors'
 import fastifySwagger from '@fastify/swagger'
 import fastifySwaggerUI from '@fastify/swagger-ui'
@@ -13,6 +14,8 @@ import { env } from './lib/env'
 import { createBookingController } from './http/controllers/booking/create.controller'
 
 const app = fastify()
+
+app.setErrorHandler(errorHandler)
 
 app.setValidatorCompiler(validatorCompiler)
 app.setSerializerCompiler(serializerCompiler)

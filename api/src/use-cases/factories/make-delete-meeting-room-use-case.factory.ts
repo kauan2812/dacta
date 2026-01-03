@@ -12,4 +12,3 @@ export const MakeDeleteMeetingRoomUseCase = () => {
 
   return deleteMeetingRoomUseCase
 }
-

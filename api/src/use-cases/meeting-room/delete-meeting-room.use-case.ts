@@ -1,4 +1,9 @@
-import type { IBookingRepository, IMeetingRoomRepository } from '@/repositories/'
+import type {
+  IBookingRepository,
+  IMeetingRoomRepository,
+} from '@/repositories/'
+import { ResourceNotFoundError } from '../_errors/resource-not-found.error'
+import { ResourceHasActiveBookingsError } from '../_errors/resource-has-active-bookings.error'
 
 interface DeleteMeetingRoomUseCaseProps {
   meetingRoomId: string
@@ -14,17 +19,16 @@ export class DeleteMeetingRoomUseCase {
     const meetingRoom = await this.meetingRoomRepository.findById(meetingRoomId)
 
     if (!meetingRoom) {
-      throw new Error('Meeting room not found')
+      throw new ResourceNotFoundError()
     }
 
     const futureBookings =
       await this.bookingRepository.findFutureByMeetingRoomId(meetingRoomId)
 
     if (futureBookings.length > 0) {
-      throw new Error('Cannot delete meeting room with future bookings')
+      throw new ResourceHasActiveBookingsError()
     }
 
     await this.meetingRoomRepository.delete(meetingRoomId)
   }
 }
-

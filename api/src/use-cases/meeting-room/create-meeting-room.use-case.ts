@@ -1,4 +1,5 @@
 import type { IMeetingRoomRepository } from '@/repositories/'
+import { ResourceAlreadyExistsError } from '../_errors/resource-already-exists.error'
 
 interface CreateMeetingRoomUseCaseProps {
   name: string
@@ -13,7 +14,7 @@ export class CreateMeetingRoomUseCase {
       await this.meetingRoomRepository.findByName(name)
 
     if (meetingRoomAlreadyExists) {
-      throw new Error('Meeting room already exists')
+      throw new ResourceAlreadyExistsError()
     }
 
     const meetingRoom = await this.meetingRoomRepository.create({

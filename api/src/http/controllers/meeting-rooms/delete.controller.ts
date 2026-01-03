@@ -28,4 +28,3 @@ export const deleteMeetingRoomController = (app: FastifyInstance) => {
     },
   )
 }
-

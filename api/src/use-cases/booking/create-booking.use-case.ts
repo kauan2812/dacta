@@ -1,5 +1,7 @@
 import type { IMeetingRoomRepository, IBookingRepository } from '@/repositories'
 import dayjs from 'dayjs'
+import { ResourceNotFoundError } from '../_errors/resource-not-found.error'
+import { InvalidDateError } from '../_errors/invalid-date.error'
 
 interface CreateBookingUseCaseProps {
   startedAt: Date
@@ -22,23 +24,23 @@ export class CreateBookingUseCase {
     description,
     meetingRoomId,
   }: CreateBookingUseCaseProps) {
-
-    const meetingRoomFromIdExists = await this.meetingRoomRepository.findById(meetingRoomId)
+    const meetingRoomFromIdExists =
+      await this.meetingRoomRepository.findById(meetingRoomId)
 
     if (!meetingRoomFromIdExists) {
-      throw new Error('Meeting room not found')
+      throw new ResourceNotFoundError()
     }
-    
+
     if (dayjs(startedAt).isBefore(dayjs())) {
-      throw new Error('Started at must be in the future')
+      throw new InvalidDateError('Started at must be in the future')
     }
 
     if (dayjs(endedAt).isBefore(dayjs())) {
-      throw new Error('Ended at must be in the future')
+      throw new InvalidDateError('Ended at must be in the future')
     }
 
     if (dayjs(startedAt).isAfter(dayjs(endedAt))) {
-      throw new Error('Started at must be before ended at')
+      throw new InvalidDateError('Started at must be before ended at')
     }
 
     const overlappingBooking = await this.bookingRepository.findOverlapping({
@@ -48,11 +50,11 @@ export class CreateBookingUseCase {
     })
 
     if (overlappingBooking.length > 0) {
-      throw new Error('There is a overlapping booking')
+      throw new InvalidDateError('There is a overlapping booking')
     }
 
     if (dayjs(endedAt).diff(dayjs(startedAt), 'minutes') < 1) {
-      throw new Error('Booking must be at least 1 minute long')
+      throw new InvalidDateError('Booking must be at least 1 minute long')
     }
 
     const booking = await this.bookingRepository.create({

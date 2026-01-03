@@ -1,0 +1,45 @@
+import { fastify } from 'fastify'
+import {
+  jsonSchemaTransform,
+  serializerCompiler,
+  validatorCompiler,
+} from 'fastify-type-provider-zod'
+import cors from '@fastify/cors'
+import fastifySwagger from '@fastify/swagger'
+import fastifySwaggerUI from '@fastify/swagger-ui'
+import { createMeetingRoomController } from './http/controllers/meeting-rooms/create.controller'
+import { env } from './lib/env'
+
+const app = fastify()
+
+app.setValidatorCompiler(validatorCompiler)
+app.setSerializerCompiler(serializerCompiler)
+
+app.register(cors, {
+  origin: '*',
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  credentials: true,
+})
+
+app.register(fastifySwagger, {
+  openapi: {
+    info: {
+      title: 'Dacta API',
+      description: 'Meeting Room Scheduling System',
+      version: '1.0.0',
+    },
+    servers: [],
+  },
+  transform: jsonSchemaTransform,
+})
+
+app.register(fastifySwaggerUI, {
+  routePrefix: '/docs',
+})
+
+app.register(createMeetingRoomController)
+
+app.listen({ port: Number(env.PORT) }).then(() => {
+  console.log(`Server is running on port ${env.PORT}`)
+  console.log(`Documentation is available at http://localhost:${env.PORT}/docs`)
+})

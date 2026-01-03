@@ -1,0 +1,37 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model meetingRoom {
+  id       String @id @default(uuid())
+  name     String @unique
+  capacity Int
+
+  bookings Booking[]
+
+  @@map("meeting_rooms")
+}
+
+model Booking {
+  id          String   @id @default(uuid())
+  startedAt   DateTime
+  endedAt     DateTime
+  title       String
+  description String?
+
+  meetingRoom   meetingRoom? @relation(fields: [meetingRoomId], references: [id])
+  meetingRoomId String?
+
+  @@map("bookings")
+}

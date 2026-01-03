@@ -1,7 +1,7 @@
-import type { meetingRoom } from "@/generated/prisma/client";
-import type { IMeetingRoomRepository } from "../meeting-room.repository";
-import type { meetingRoomCreateInput } from "@/generated/prisma/models";
-import { randomUUID } from "node:crypto";
+import type { meetingRoom } from '@/generated/prisma/client'
+import type { IMeetingRoomRepository } from '../meeting-room.repository'
+import type { meetingRoomCreateInput } from '@/generated/prisma/models'
+import { randomUUID } from 'node:crypto'
 
 export class InMemoryMeetingRoomRepository implements IMeetingRoomRepository {
   public items: meetingRoom[] = []
@@ -19,7 +19,13 @@ export class InMemoryMeetingRoomRepository implements IMeetingRoomRepository {
   }
 
   async findByName(name: string) {
-    const meetingRoom = this.items.find(item => item.name === name)
+    const meetingRoom = this.items.find((item) => item.name === name)
+
+    return meetingRoom ?? null
+  }
+
+  async findById(id: string) {
+    const meetingRoom = this.items.find((item) => item.id === id)
 
     return meetingRoom ?? null
   }

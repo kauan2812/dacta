@@ -1,4 +1,4 @@
-import type { IMeetingRoomRepository } from "@/repositories/";
+import type { IMeetingRoomRepository } from '@/repositories/'
 
 interface CreateMeetingRoomUseCaseProps {
   name: string
@@ -9,8 +9,8 @@ export class CreateMeetingRoomUseCase {
   constructor(private readonly meetingRoomRepository: IMeetingRoomRepository) {}
 
   async execute({ name, capacity }: CreateMeetingRoomUseCaseProps) {
-
-    const meetingRoomAlreadyExists = await this.meetingRoomRepository.findByName(name)
+    const meetingRoomAlreadyExists =
+      await this.meetingRoomRepository.findByName(name)
 
     if (meetingRoomAlreadyExists) {
       throw new Error('Meeting room already exists')

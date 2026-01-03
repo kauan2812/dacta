@@ -30,6 +30,10 @@ export class InMemoryMeetingRoomRepository implements IMeetingRoomRepository {
     return meetingRoom ?? null
   }
 
+  async findAll() {
+    return this.items
+  }
+
   async delete(id: string) {
     this.items = this.items.filter((item) => item.id !== id)
   }

@@ -8,4 +8,8 @@ export interface IBookingRepository {
     meetingRoomId: string
   }): Promise<Booking[]>
   findFutureByMeetingRoomId(meetingRoomId: string): Promise<Booking[]>
+  findByMeetingRoomAndDate(
+    meetingRoomId: string,
+    date: Date,
+  ): Promise<Booking[]>
 }

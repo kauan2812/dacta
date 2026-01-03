@@ -1,6 +1,7 @@
 import type { Booking, Prisma } from '@/generated/prisma/client'
 import type { IBookingRepository } from '../booking.repository'
 import { randomUUID } from 'node:crypto'
+import dayjs from 'dayjs'
 
 export class InMemoryBookingRepository implements IBookingRepository {
   public items: Booking[] = []
@@ -43,5 +44,19 @@ export class InMemoryBookingRepository implements IBookingRepository {
         booking.meetingRoomId === meetingRoomId &&
         booking.startedAt > new Date(),
     )
+  }
+
+  async findByMeetingRoomAndDate(meetingRoomId: string, date: Date) {
+    const startOfDay = dayjs(date).startOf('day').toDate()
+    const endOfDay = dayjs(date).endOf('day').toDate()
+
+    return this.items
+      .filter(
+        (booking) =>
+          booking.meetingRoomId === meetingRoomId &&
+          booking.startedAt >= startOfDay &&
+          booking.startedAt <= endOfDay,
+      )
+      .sort((a, b) => a.startedAt.getTime() - b.startedAt.getTime())
   }
 }

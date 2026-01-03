@@ -10,8 +10,10 @@ import fastifySwagger from '@fastify/swagger'
 import fastifySwaggerUI from '@fastify/swagger-ui'
 import { createMeetingRoomController } from './http/controllers/meeting-rooms/create.controller'
 import { deleteMeetingRoomController } from './http/controllers/meeting-rooms/delete.controller'
+import { listMeetingRoomsController } from './http/controllers/meeting-rooms/list.controller'
 import { env } from './lib/env'
 import { createBookingController } from './http/controllers/booking/create.controller'
+import { listBookingsController } from './http/controllers/booking/list.controller'
 
 const app = fastify()
 
@@ -44,7 +46,9 @@ app.register(fastifySwaggerUI, {
 
 app.register(createMeetingRoomController)
 app.register(deleteMeetingRoomController)
+app.register(listMeetingRoomsController)
 app.register(createBookingController)
+app.register(listBookingsController)
 
 app.listen({ port: Number(env.PORT) }).then(() => {
   console.log(`Server is running on port ${env.PORT}`)

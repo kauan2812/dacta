@@ -31,6 +31,10 @@ export class PrismaMeetingRoomRepository implements IMeetingRoomRepository {
     return meetingRoom
   }
 
+  async findAll() {
+    return prisma.meetingRoom.findMany()
+  }
+
   async delete(id: string) {
     await prisma.meetingRoom.delete({
       where: {

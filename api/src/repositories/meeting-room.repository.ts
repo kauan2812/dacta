@@ -4,4 +4,5 @@ export interface IMeetingRoomRepository {
   create(data: Prisma.meetingRoomCreateInput): Promise<meetingRoom>
   findByName(name: string): Promise<meetingRoom | null>
   findById(id: string): Promise<meetingRoom | null>
+  delete(id: string): Promise<void>
 }

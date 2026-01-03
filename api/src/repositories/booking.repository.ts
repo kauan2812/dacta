@@ -7,4 +7,5 @@ export interface IBookingRepository {
     endedAt: Date
     meetingRoomId: string
   }): Promise<Booking[]>
+  findFutureByMeetingRoomId(meetingRoomId: string): Promise<Booking[]>
 }

@@ -28,4 +28,13 @@ export class PrismaBookingRepository implements IBookingRepository {
       },
     })
   }
+
+  async findFutureByMeetingRoomId(meetingRoomId: string) {
+    return prisma.booking.findMany({
+      where: {
+        meetingRoomId,
+        startedAt: { gt: new Date() },
+      },
+    })
+  }
 }

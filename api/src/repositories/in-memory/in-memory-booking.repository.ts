@@ -36,4 +36,10 @@ export class InMemoryBookingRepository implements IBookingRepository {
         endedAt > booking.startedAt
     )
   }
+
+  async findFutureByMeetingRoomId(meetingRoomId: string) {
+    return this.items.filter(
+      (booking) => booking.meetingRoomId === meetingRoomId && booking.startedAt > new Date()
+    )
+  } 
 }

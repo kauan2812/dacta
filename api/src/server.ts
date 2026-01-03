@@ -8,6 +8,7 @@ import cors from '@fastify/cors'
 import fastifySwagger from '@fastify/swagger'
 import fastifySwaggerUI from '@fastify/swagger-ui'
 import { createMeetingRoomController } from './http/controllers/meeting-rooms/create.controller'
+import { deleteMeetingRoomController } from './http/controllers/meeting-rooms/delete.controller'
 import { env } from './lib/env'
 import { createBookingController } from './http/controllers/booking/create.controller'
 
@@ -39,6 +40,7 @@ app.register(fastifySwaggerUI, {
 })
 
 app.register(createMeetingRoomController)
+app.register(deleteMeetingRoomController)
 app.register(createBookingController)
 
 app.listen({ port: Number(env.PORT) }).then(() => {

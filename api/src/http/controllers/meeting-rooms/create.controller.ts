@@ -1,5 +1,4 @@
-import { PrismaMeetingRoomRepository } from "@/repositories/prisma/prisma-meeting-room.repository";
-import { CreateMeetingRoomUseCase } from "@/use-cases/meeting-room/create-meeting-room.use-case";
+import { MakeCreateMeetingRoomUseCase } from "@/use-cases/factories/make-create-meeting-room-use-case.factory";
 import type { FastifyInstance } from "fastify";
 import type { ZodTypeProvider } from "fastify-type-provider-zod";
 import z from "zod";
@@ -16,17 +15,17 @@ export const createMeetingRoomController = (app: FastifyInstance) => {
       response: {
         201: z.object({
           id: z.uuid(),
+          name: z.string(),
         })
       }
     }
   }, async (request, reply) => {
     const { name, capacity } = request.body
 
-    // TODO: Criar factory para criar o use case
-    const createMeetingRoomUseCase = new CreateMeetingRoomUseCase(new PrismaMeetingRoomRepository())
+    const createMeetingRoomUseCase = MakeCreateMeetingRoomUseCase()
 
     const meetingRoom = await createMeetingRoomUseCase.execute({ name, capacity })
 
-    return reply.status(201).send({ id: meetingRoom.id })
+    return reply.status(201).send({ id: meetingRoom.id, name: meetingRoom.name })
   })
 }

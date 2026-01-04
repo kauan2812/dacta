@@ -30,8 +30,8 @@ model Booking {
   title       String
   description String?
 
-  meetingRoom   meetingRoom? @relation(fields: [meetingRoomId], references: [id])
-  meetingRoomId String?
+  meetingRoom   meetingRoom @relation(fields: [meetingRoomId], references: [id])
+  meetingRoomId String
 
   @@map("bookings")
 }

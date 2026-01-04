@@ -12,7 +12,7 @@ export function errorHandler(
 ) {
   if (error.validation) {
     return reply.status(400).send({
-      message: 'Validation error',
+      message: 'Erro de validação',
       errors: error.validation,
     })
   }
@@ -35,5 +35,5 @@ export function errorHandler(
 
   // Erro desconhecido - log e retorna 500
   console.error(error)
-  return reply.status(500).send({ message: 'Internal server error' })
+  return reply.status(500).send({ message: 'Erro interno do servidor' })
 }

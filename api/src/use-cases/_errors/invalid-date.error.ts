@@ -1,5 +1,5 @@
 export class InvalidDateError extends Error {
   constructor(message?: string) {
-    super(message ?? 'Invalid date.')
+    super(message ?? 'Data inválida.')
   }
 }

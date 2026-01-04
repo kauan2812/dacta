@@ -1,5 +1,5 @@
 export class ResourceHasActiveBookingsError extends Error {
   constructor() {
-    super('Cannot delete resource with active bookings.')
+    super('Não é possível excluir um recurso com agendamentos futuros.')
   }
 }

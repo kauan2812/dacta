@@ -32,15 +32,15 @@ export class CreateBookingUseCase {
     }
 
     if (dayjs(startedAt).isBefore(dayjs())) {
-      throw new InvalidDateError('Started at must be in the future')
+      throw new InvalidDateError('A data de início deve ser no futuro')
     }
 
     if (dayjs(endedAt).isBefore(dayjs())) {
-      throw new InvalidDateError('Ended at must be in the future')
+      throw new InvalidDateError('A data de término deve ser no futuro')
     }
 
     if (dayjs(startedAt).isAfter(dayjs(endedAt))) {
-      throw new InvalidDateError('Started at must be before ended at')
+      throw new InvalidDateError('A data de início deve ser antes da data de término')
     }
 
     const overlappingBooking = await this.bookingRepository.findOverlapping({
@@ -50,11 +50,11 @@ export class CreateBookingUseCase {
     })
 
     if (overlappingBooking.length > 0) {
-      throw new InvalidDateError('There is a overlapping booking')
+      throw new InvalidDateError('Já existe um agendamento neste horário')
     }
 
     if (dayjs(endedAt).diff(dayjs(startedAt), 'minutes') < 1) {
-      throw new InvalidDateError('Booking must be at least 1 minute long')
+      throw new InvalidDateError('O agendamento deve ter pelo menos 1 minuto de duração')
     }
 
     const booking = await this.bookingRepository.create({

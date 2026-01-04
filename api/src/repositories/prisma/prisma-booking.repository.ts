@@ -2,6 +2,9 @@ import type { Prisma } from '@/generated/prisma/client'
 import type { IBookingRepository } from '../booking.repository'
 import { prisma } from '@/lib/prisma'
 import dayjs from 'dayjs'
+import utc from 'dayjs/plugin/utc'
+
+dayjs.extend(utc)
 
 export class PrismaBookingRepository implements IBookingRepository {
   async create(data: Prisma.BookingUncheckedCreateInput) {
@@ -40,15 +43,17 @@ export class PrismaBookingRepository implements IBookingRepository {
   }
 
   async findByMeetingRoomAndDate(meetingRoomId: string, date: Date) {
-    const startOfDay = dayjs(date).startOf('day').toDate()
-    const endOfDay = dayjs(date).endOf('day').toDate()
+    // A data recebida é o início do dia no timezone do usuário (já em UTC)
+    // Adicionamos 24h para obter o fim do dia
+    const startOfDay = dayjs.utc(date).toDate()
+    const endOfDay = dayjs.utc(date).add(24, 'hour').toDate()
 
     return prisma.booking.findMany({
       where: {
         meetingRoomId,
         startedAt: {
           gte: startOfDay,
-          lte: endOfDay,
+          lt: endOfDay,
         },
       },
       orderBy: {
